@@ -1,0 +1,229 @@
+\documentclass[12pt,a4paper]{ltjsarticle}
+
+% パッケージの読み込み
+\usepackage[margin=15mm]{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{colortbl}
+\usepackage{booktabs}
+
+% セクションタイトルのフォーマット
+\titleformat{\section}
+  {\large\bfseries}
+  {}
+  {0pt}
+  {}
+  [\vspace{-8pt}\rule{\textwidth}{0.5pt}\vspace{3pt}]
+
+% ページレイアウト設定
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+% カスタムコマンド
+\newcommand{\resumeheader}[4]{
+  \vspace{2pt}
+  \begin{tabularx}{\textwidth}{|>{\columncolor{headerbg}}p{3.2cm}|>{\arraybackslash}X|}
+  \hline
+  \textbf{氏名} & #1 \\
+  \hline
+  \end{tabularx}
+  \vspace{1pt}
+  \begin{tabularx}{\textwidth}{|>{\columncolor{headerbg}}p{3.2cm}|>{\arraybackslash}X|}
+  \hline
+  \textbf{住所} & #2 \\
+  \hline
+  \textbf{連絡先} & #3 \\
+  \hline
+  \textbf{GitHub} & #4 \\
+  \hline
+  \end{tabularx}
+  \vspace{10pt}
+}
+
+\newcommand{\experienceitem}[4]{
+  \textbf{#1} \hfill #2 \\
+  \textit{#3} \\[5pt]
+  #4
+  \vspace{10pt}
+}
+
+\newcommand{\projectitem}[3]{
+  \textbf{#1} \hfill #2 \\[3pt]
+  #3
+  \vspace{8pt}
+}
+
+\newcommand{\skillcategory}[2]{
+  \textbf{#1:} #2
+  \vspace{1pt}
+}
+
+% 色の定義
+\definecolor{headerbg}{RGB}{240,240,240}
+\definecolor{lightgray}{RGB}{250,250,250}
+\definecolor{projectbg}{RGB}{245,245,250}
+
+% 表形式用コマンド
+\newcommand{\experiencetable}[6]{
+  \vspace{5pt}
+  \begin{tabularx}{\textwidth}{|>{\columncolor{headerbg}}p{3.2cm}|>{\arraybackslash}X|}
+  \hline
+  \textbf{期間} & #1 \\
+  \hline
+  \textbf{会社名} & #2 \\
+  \hline
+  \textbf{職種} & #3 \\
+  \hline
+  \textbf{主な技術} & \small #4 \\
+  \hline
+  \textbf{職務内容} & \small \vspace{-0.5\baselineskip} #5 \\
+  \hline
+  \textbf{主要プロジェクト} & \vspace{-0.5\baselineskip} #6 \\
+  \hline
+  \end{tabularx}
+  \vspace{10pt}
+}
+
+\newcommand{\projecttable}[4]{
+  \vspace{3pt}
+  \begin{tabularx}{\textwidth}{|>{\columncolor{lightgray}}p{3.2cm}|>{\arraybackslash}X|}
+  \hline
+  \textbf{プロジェクト名} & #1 \\
+  \hline
+  \textbf{期間} & #2 \\
+  \hline
+  \textbf{技術スタック} & \small #3 \\
+  \hline
+  \textbf{概要・成果} & \small #4 \\
+  \hline
+  \end{tabularx}
+  \vspace{5pt}
+}
+
+% 統合テーブルコマンド（拡張職歴テーブル）
+\newcommand{\unifiedexperiencetable}[6]{
+  \vspace{3pt}
+  \begin{tabularx}{\textwidth}{|>{\columncolor{headerbg}}p{3.2cm}|>{\arraybackslash}X|}
+  \hline
+  \textbf{期間} & #1 \\
+  \hline
+  \textbf{会社名} & #2 \\
+  \hline
+  \textbf{職種} & #3 \\
+  \hline
+  \textbf{主な技術} & \small #4 \\
+  \hline
+  \textbf{職務内容} & \small \vspace{-0.5\baselineskip} #5 \\
+  \hline
+  \end{tabularx}
+  \vspace{1pt}
+  \begin{tabularx}{\textwidth}{|>{\columncolor{lightgray}}X|}
+  \hline
+  \textbf{主要プロジェクト} \\
+  \hline
+  \small #6 \\
+  \hline
+  \end{tabularx}
+  \vspace{6pt}
+}
+
+% 学歴用コンパクトテーブル
+\newcommand{\educationtable}[4]{
+  \vspace{2pt}
+  \begin{tabularx}{\textwidth}{|>{\columncolor{headerbg}}p{3.2cm}|>{\arraybackslash}X|}
+  \hline
+  \textbf{学校名} & #1 \\
+  \hline
+  \textbf{期間} & #2 \\
+  \hline
+  \textbf{学部・学科} & #3 \\
+  \hline
+  \textbf{詳細} & \small #4 \\
+  \hline
+  \end{tabularx}
+  \vspace{4pt}
+}
+
+% 資格用コンパクトテーブル
+\newcommand{\certificationtable}[3]{
+  \vspace{2pt}
+  \begin{tabularx}{\textwidth}{|>{\columncolor{lightgray}}p{3.2cm}|>{\arraybackslash}X|}
+  \hline
+  \textbf{資格名} & #1 \\
+  \hline
+  \textbf{取得日} & #2 \\
+  \hline
+  \textbf{詳細} & \small #3 \\
+  \hline
+  \end{tabularx}
+  \vspace{3pt}
+}
+
+% 改ページ対応統合テーブルコマンド（拡張職歴テーブル）
+\newcommand{\breakableexperiencetable}[6]{
+  \vspace{3pt}
+  \begin{longtable}{|>{\columncolor{headerbg}}p{3.2cm}|p{11.5cm}|}
+  \hline
+  \textbf{期間} & #1 \\
+  \hline
+  \textbf{会社名} & #2 \\
+  \hline
+  \textbf{職種} & #3 \\
+  \hline
+  \textbf{主な技術} & \small #4 \\
+  \hline
+  \textbf{職務内容} & \small \vspace{-0.5\baselineskip} #5 \\
+  \hline
+  \end{longtable}
+  \vspace{1pt}
+  \begin{longtable}{|>{\columncolor{lightgray}}p{15.5cm}|}
+  \hline
+  \textbf{主要プロジェクト} \\
+  \hline
+  \small #6 \\
+  \hline
+  \end{longtable}
+  \vspace{6pt}
+}
+
+\begin{document}
+
+% タイトル
+\begin{center}
+\Large\textbf{職務経歴書}
+\end{center}
+\vspace{10pt}
+
+% ヘッダー部分
+\resumeheader
+  {山田　太郎}
+  {〒123-4567　東京都渋谷区○○町1-2-3}
+  {電話: 090-1234-5678　メール: yamada@example.com}
+  {GitHub: github.com/yamada-taro}
+
+% 職務要約
+\section{職務要約}
+\input{sections/summary}
+
+% 職歴
+\section{職歴}
+\input{sections/experience}
+
+% 学歴
+\section{学歴}
+\input{sections/education}
+
+% 技術スキル
+\section{技術スキル}
+\input{sections/skills}
+
+% 資格・認定
+\section{資格・認定}
+\input{sections/certifications}
+
+\end{document}
